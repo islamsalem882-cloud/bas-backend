@@ -17,7 +17,10 @@ def test_version_has_version():
     assert "version" in r.json()
 
 
-def test_ready_unavailable():
+def test_ready_unavailable(monkeypatch):
+    monkeypatch.setenv(
+        "DATABASE_URL", "postgresql+psycopg://postgres:devpass@127.0.0.1:59999/bas"
+    )
     r = client.get("/api/v1/ready/")
     assert r.status_code == 503
     assert r.headers["content-type"].startswith("application/problem+json")
