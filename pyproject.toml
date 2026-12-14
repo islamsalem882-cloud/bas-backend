@@ -1,0 +1,18 @@
+[project]
+name = "bas-backend"
+version = "0.1.0"
+requires-python = ">=3.12.16"
+dependencies = [
+    "fastapi==0.168.0",
+    "pydantic==2.14.4",
+    "pydantic-settings==2.16.4",
+    "structlog==26.1.0",
+    "uvicorn==0.56.0",
+]
+
+[dependency-groups]
+dev = [
+    "httpx==0.29.0",
+    "pytest==9.2.0",
+    "pytest-cov==7.1.0",
+]
